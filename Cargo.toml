@@ -1,0 +1,52 @@
+[package]
+name = "casulo"
+version = "0.1.0"
+edition = "2024"
+description = "Gerenciador minimalista de máquinas virtuais do libvirt/KVM"
+license = "MIT"
+repository = "https://github.com/sergioelisan/casulo"
+readme = "README.md"
+keywords = ["libvirt", "kvm", "qemu", "virtualization", "virt-manager"]
+categories = ["virtualization", "gui"]
+
+[dependencies]
+iced = { version = "0.14", features = ["svg", "tokio", "canvas", "image"] }
+roxmltree = "0.21.3"
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "time"] }
+virt = "0.5"
+
+[dev-dependencies]
+iced_test = "0.14"
+
+# The console copies whole frames; unoptimized builds make it crawl.
+# Dependencies (iced, wgpu, image handling) always build optimized, and our
+# own code gets light optimization, so `cargo run` stays usable.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+
+[package.metadata.deb]
+maintainer = "Sergio Lisan <531191+sergioelisan@users.noreply.github.com>"
+copyright = "2026, Sergio Lisan"
+license-file = ["LICENSE", "0"]
+section = "admin"
+priority = "optional"
+extended-description = """\
+Gerenciador minimalista de máquinas virtuais para o libvirt (KVM/QEMU): \
+console embutido, criação de VMs com modelos para Windows e Linux, hardware, \
+snapshots, redes virtuais, armazenamento e pastas compartilhadas via Samba."""
+depends = "$auto"
+recommends = "libvirt-daemon-system, qemu-system-x86, virt-viewer, zenity, samba, pkexec | policykit-1"
+assets = [
+    ["target/release/casulo", "usr/bin/", "755"],
+    ["assets/casulo.desktop", "usr/share/applications/", "644"],
+    ["assets/casulo.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["README.md", "usr/share/doc/casulo/README", "644"],
+]

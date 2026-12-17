@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Casulo
+GenericName=Gerenciador de máquinas virtuais
+Comment=Gerencie as máquinas virtuais do libvirt/KVM
+Exec=casulo
+Icon=casulo
+Terminal=false
+Categories=System;Emulator;
+Keywords=vm;virtual;máquina virtual;libvirt;qemu;kvm;virt-manager;
+StartupNotify=true
