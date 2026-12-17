@@ -1,7 +1,7 @@
 //! The selected VM: header, metrics and devices.
 
 use iced::widget::{
-    button, column, container, row, rule, scrollable, space, text, toggler,
+    button, column, container, row, rule, space, text, toggler,
 };
 use iced::{Alignment, Element, Length};
 
@@ -110,12 +110,11 @@ impl App {
             }
         }
 
-        // Room on the right so the scrollbar never covers the content.
-        let content = content.padding(iced::Padding { right: 18.0, ..Default::default() });
-        container(scrollable(content).height(Length::Fill))
+        // Padding lives inside the scrollable so its (auto-hiding) bar runs
+        // along the window's right edge instead of beside the content.
+        container(style::scroll(content.padding([28, 40])).height(Length::Fill))
             .width(Length::Fill)
             .height(Length::Fill)
-            .padding([28, 40])
             .into()
     }
 

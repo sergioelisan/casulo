@@ -2,7 +2,7 @@
 
 use std::collections::HashSet;
 
-use iced::widget::{button, column, container, row, rule, scrollable, space, text, text_input, toggler};
+use iced::widget::{button, column, container, row, rule, space, text, text_input, toggler};
 use iced::{Alignment, Element, Length, Task};
 
 use crate::icons::{Icon, icon};
@@ -180,7 +180,7 @@ impl App {
             let msg = if self.nets.list.is_empty() { "Nenhuma rede." } else { "Nada encontrado." };
             return container(text(msg).size(13).style(style::muted)).padding([4, 10]).height(Length::Fill).into();
         }
-        scrollable(column(items).spacing(2)).height(Length::Fill).into()
+        style::scroll(column(items).spacing(2)).height(Length::Fill).into()
     }
 
     pub(crate) fn net_panel(&self) -> Element<'_, Message> {

@@ -43,7 +43,16 @@ fn main() -> iced::Result {
         .title("Casulo")
         .theme(|app: &App| style::theme(app.dark))
         .subscription(App::subscription)
-        .window_size((1100.0, 700.0))
+        .window(iced::window::Settings {
+            size: iced::Size::new(1100.0, 700.0),
+            // Must match the .desktop file basename so the dock groups the
+            // running window under the launcher icon instead of a new one.
+            platform_specific: iced::window::settings::PlatformSpecific {
+                application_id: "casulo".into(),
+                ..Default::default()
+            },
+            ..Default::default()
+        })
         .run()
 }
 

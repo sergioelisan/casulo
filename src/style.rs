@@ -2,7 +2,7 @@
 //! for VM state. Two palettes; every style picks one from the active theme.
 
 use iced::theme::Palette;
-use iced::widget::{button, container, rule, text, text_input, toggler};
+use iced::widget::{button, container, rule, scrollable, text, text_input, toggler};
 use iced::{Background, Border, Color, Element, Shadow, Theme, Vector, color};
 
 use crate::backend::VmState;
@@ -346,4 +346,32 @@ pub fn dot<'a, M: 'a>(state: VmState, size: f32) -> Element<'a, M> {
                 .border(radius(size / 2.0))
         })
         .into()
+}
+
+/// Thin overlay scrollbar that stays invisible until the pointer is over the
+/// scrollable area, then fades in; a bit stronger while grabbed.
+pub fn scroll<'a, M: 'a>(content: impl Into<Element<'a, M>>) -> scrollable::Scrollable<'a, M> {
+    use scrollable::{Direction, Scrollbar};
+    scrollable(content)
+        .direction(Direction::Vertical(Scrollbar::new().width(6).scroller_width(6).margin(3)))
+        .style(scrollbar)
+}
+
+pub fn scrollbar(t: &Theme, status: scrollable::Status) -> scrollable::Style {
+    let c = colors(t);
+    let alpha = match status {
+        scrollable::Status::Active { .. } => 0.0,
+        scrollable::Status::Hovered { is_vertical_scrollbar_hovered: false, .. } => 0.35,
+        _ => 0.6,
+    };
+    let rail = scrollable::Rail {
+        background: None,
+        border: Border::default(),
+        scroller: scrollable::Scroller {
+            background: Background::Color(Color { a: alpha, ..c.muted }),
+            border: Border { radius: 3.0.into(), ..Border::default() },
+        },
+    };
+    let base = scrollable::default(t, status);
+    scrollable::Style { container: container::Style::default(), vertical_rail: rail, horizontal_rail: rail, gap: None, ..base }
 }

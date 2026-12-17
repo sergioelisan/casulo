@@ -1,7 +1,7 @@
 //! A VM's hardware: the device list with removal, and the "add hardware"
 //! dialog.
 
-use iced::widget::{button, column, container, row, rule, scrollable, space, text, text_input};
+use iced::widget::{button, column, container, row, rule, space, text, text_input};
 use iced::{Alignment, Element, Font, Length, Task};
 
 use crate::backend::VmInfo;
@@ -595,7 +595,7 @@ impl App {
                         .style(style::faint)
                         .into()
                 } else {
-                    scrollable(column(rows).spacing(6).padding(iced::Padding { right: 14.0, ..Default::default() })).height(Length::Fixed(300.0)).into()
+                    style::scroll(column(rows).spacing(6).padding(iced::Padding { right: 14.0, ..Default::default() })).height(Length::Fixed(300.0)).into()
                 };
                 (
                     "Dispositivo USB",
@@ -622,7 +622,7 @@ impl App {
                 (
                     "Dispositivo PCI",
                     column![
-                        scrollable(column(rows).spacing(6).padding(iced::Padding { right: 14.0, ..Default::default() })).height(Length::Fixed(300.0)),
+                        style::scroll(column(rows).spacing(6).padding(iced::Padding { right: 14.0, ..Default::default() })).height(Length::Fixed(300.0)),
                         text(
                             "A placa sai do host enquanto a VM estiver ligada. Passar a placa de vídeo, o controlador \
                              de disco ou a rede que o host usa pode travar o computador. Todos os dispositivos do \

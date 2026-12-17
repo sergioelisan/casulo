@@ -9,3 +9,4 @@ Terminal=false
 Categories=System;Emulator;
 Keywords=vm;virtual;máquina virtual;libvirt;qemu;kvm;virt-manager;
 StartupNotify=true
+StartupWMClass=casulo

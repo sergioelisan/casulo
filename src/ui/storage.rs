@@ -1,6 +1,6 @@
 //! The "Discos" page: storage pools and volumes.
 
-use iced::widget::{button, column, container, row, rule, scrollable, space, text, text_input, toggler};
+use iced::widget::{button, column, container, row, rule, space, text, text_input, toggler};
 use iced::{Alignment, Element, Font, Length, Task};
 
 use crate::icons::{Icon, icon};
@@ -167,7 +167,7 @@ impl App {
                 .height(Length::Fill)
                 .into();
         }
-        scrollable(column(items).spacing(2)).height(Length::Fill).into()
+        style::scroll(column(items).spacing(2)).height(Length::Fill).into()
     }
 
     pub(crate) fn storage_panel(&self) -> Element<'_, Message> {

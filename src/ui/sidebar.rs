@@ -1,7 +1,7 @@
 //! The left column: brand, search and the VM list.
 
 use iced::widget::{
-    button, column, container, row, scrollable, space, text, text_input, tooltip,
+    button, column, container, row, space, text, text_input, tooltip,
 };
 use iced::{Alignment, Element, Font, Length};
 
@@ -126,7 +126,7 @@ impl App {
             };
             container(text(msg).size(13).style(style::muted)).padding([4, 10]).height(Length::Fill).into()
         } else {
-            scrollable(column(items).spacing(2)).height(Length::Fill).into()
+            style::scroll(column(items).spacing(2)).height(Length::Fill).into()
         };
 
         let footer_row = row![
